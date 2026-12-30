@@ -8,6 +8,7 @@
   /* ---------- fill the page from content.js ---------- */
   $('#workgrid').insertAdjacentHTML('beforeend', S.work.map((w, i) => `<button class="shot" data-i="${i}" aria-label="Open ${esc(w.title)}"><video data-loop data-poster="assets/work/${esc(w.file)}-s.webp" data-src="assets/work/${esc(w.file)}-s.mp4" muted loop playsinline preload="none"></video><span class="cap"><b>${esc(w.title)}</b><small>${esc(w.type)}</small></span></button>`).join('')
     + `<a class="next" href="#contact" data-tab="message"><b>Your product here</b><small>The next project can be yours</small></a>`);
+  $('#fromgrid').innerHTML = S.fromTo.map((w, i) => `<article class="pair"><div class="snaps">${w.photos.map(n => `<img src="assets/photos/${esc(n)}.webp" alt="Phone photo: ${esc(w.title)}" loading="lazy" decoding="async" width="440" height="550">`).join('')}<em>Phone photos</em></div><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5"/></svg><div class="made"><video data-loop data-poster="assets/work/${esc(w.render)}-s.webp" data-src="assets/work/${esc(w.render)}-s.mp4" muted loop playsinline preload="none" aria-label="My 3D version: ${esc(w.title)}"></video><em>My 3D</em></div><h3>${esc(w.title)}</h3></article>`).join('');
   $('#editgrid').innerHTML = S.edits.map((w, i) => `<button class="shot edit" data-i="${i}" aria-label="Play ${esc(w.title)} with sound"><video data-loop data-poster="assets/edits/${esc(w.file)}-s.webp" data-src="assets/edits/${esc(w.file)}-s.mp4" muted loop playsinline preload="none"></video>${$('.play').outerHTML}<span class="cap"><b>${esc(w.title)}</b><small>${esc(w.type)}</small></span></button>`).join('');
   $('#assetgrid').innerHTML = S.assets.map(a => `<article class="asset"><div class="pic ${['', 'one', 'two'][a.images.length] || ''}">${a.images.map(m => `<img src="assets/${esc(m)}" alt="" loading="lazy" decoding="async">`).join('')}</div><div class="body"><p class="kind">${esc(a.kind)}</p><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${a.link ? `<a class="link" href="${esc(a.link)}" target="_blank" rel="noopener">Get it</a>` : `<button class="link" data-topic="3D assets" data-note="I’m interested in “${esc(a.title)}”.">Ask about it</button>`}</div></article>`).join('');
   $('#reviewgrid').innerHTML = S.reviews.map(r => `<figure class="review ${r.sample ? 'sample' : ''}"><blockquote>${esc(r.text)}</blockquote><figcaption><b>${esc(r.name)}</b><span>${esc(r.role)}</span>${r.sample ? '<em class="tag" style="font-style:normal">Sample</em>' : ''}</figcaption></figure>`).join('');
@@ -52,7 +53,7 @@
   /* ---------- sections rise in once; never during a fast scroll ---------- */
   if (!calm.matches) {
     const rise = new IntersectionObserver(es => { let i = 0; es.forEach(({ target: e, isIntersecting: on, boundingClientRect: r }) => { if (!on && r.top > 0) return; rise.unobserve(e); if (speed > 1.6 || r.top < innerHeight * .4) e.classList.add('now'); e.style.transitionDelay = `${Math.min(i++, 5) * 60}ms`; e.classList.remove('wait'); setTimeout(() => { e.style.transitionDelay = ''; e.classList.remove('rise', 'now') }, 1100) }) }, { rootMargin: '0px 0px -6% 0px' });
-    $$('.head,.shot,.next,.stage,.svc,.steps li,.about > *,.asset,.soongrid article,.review,.panel,.social a').forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('rise', 'wait'); rise.observe(e) } });
+    $$('.head,.pair,.shot,.next,.stage,.svc,.steps li,.about > *,.asset,.soongrid article,.review,.panel,.social a').forEach(e => { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('rise', 'wait'); rise.observe(e) } });
   }
 
   /* ---------- video window ---------- */
@@ -64,73 +65,29 @@
   box.onclick = e => { if (e.target === box) box.close() };
   box.onclose = () => { film.pause(); film.removeAttribute('src'); film.load(); playSeen() };
 
-  /* ---------- services: one bottle, five stages ---------- */
+  /* ---------- services: one real render, five finished clips (assets/services) ---------- */
   {
-    const cv = $('#bottle'), c = cv.getContext('2d'), FW = small ? 210 : 270, FH = small ? 280 : 360, im = {}, items = $$('.svc');
-    let mode = 0, since = 0, spin = 12, vel = 0, W = 0, H = 0, seen = false, whole = false, loaded = false, grab = null, touched = false, auto = 0, last = 0, raf = 0;
-    const load = () => { if (loaded) return; loaded = true; (async () => { for (const n of ['wire', 'clay', 'final']) { try { const i = new Image(); i.src = `assets/bottle/${n}${phone}.webp`; await i.decode(); im[n] = window.createImageBitmap ? await createImageBitmap(i) : i; if (calm.matches) draw(performance.now()); await new Promise(r => setTimeout(r, 60)) } catch { } } })() };
-    const fit = () => { const d = Math.min(devicePixelRatio || 1, small ? 1.75 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); c.imageSmoothingQuality = 'high' };
-    const put = (n, f, x, y, h, a = 1) => { const i = im[n]; if (!i) return; f = ((Math.round(f) % 60) + 60) % 60; const w = h * FW / FH; c.globalAlpha = a; c.globalCompositeOperation = 'lighter'; c.drawImage(i, f % 10 * FW, (f / 10 | 0) * FH, FW, FH, x - w / 2, y - h / 2, w, h); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over' };
-    const ease = k => k * k * (3 - 2 * k), clamp = k => Math.min(1, Math.max(0, k));
-    const wipe = (from, to, x, h, y) => { // glowing scan line between two looks
-      c.save(); c.beginPath(); c.rect(0, 0, x, H); c.clip(); put(to, spin, W / 2, y, h); c.restore();
-      c.save(); c.beginPath(); c.rect(x, 0, W, H); c.clip(); put(from, spin, W / 2, y, h); c.restore();
-      if (x > 1 && x < W - 1) { const g = c.createLinearGradient(x - 26, 0, x + 26, 0); g.addColorStop(0, '#2f6bff00'); g.addColorStop(.5, '#4f8dff66'); g.addColorStop(1, '#2f6bff00'); c.fillStyle = g; c.fillRect(x - 26, 0, 52, H); c.fillStyle = '#d9ebff'; c.fillRect(x - 1, 0, 2, H) }
-    };
-    const round = (x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h) };
-    const SCENES = [
-      { text: 'In the desert at sunset', sky: ['#1b0f3a', '#8a2f2a', '#e07a35'], land: ['#7a3216', '#4a1a0e', '#240b08'] },
-      { text: 'Deep under the sea', sky: ['#0a5a78', '#06385c', '#041a38'], land: ['#0a3a4e', '#062536', '#03121f'] },
-      { text: 'On a snowy mountain', sky: ['#0b1a45', '#3a5a9a', '#9fbbe6'], land: ['#7f9cca', '#4a659b', '#243763'] }];
-    const scene = (s, u) => {
-      const g = c.createLinearGradient(0, 0, 0, H * .8); s.sky.forEach((k, i) => g.addColorStop(i / 2, k)); c.fillStyle = g; c.fillRect(0, 0, W, H);
-      s.land.forEach((k, i) => { const y = H * (.6 + i * .11), a = H * (.05 - i * .008), m = u * (6 + i * 8); c.fillStyle = k; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= W + 12; x += 12) c.lineTo(x, y + Math.sin((x + m) / W * (4 + i * 2) + i * 2) * a + Math.sin((x + m) / W * 9 + i) * a * .35); c.lineTo(W, H); c.fill() });
-    };
-    function draw(now) {
-      const u = (now - since) / 1000, h = H * .98, y = H * .5; c.clearRect(0, 0, W, H);
-      if (mode === 0) { const k = calm.matches ? .5 : .5 - .5 * Math.cos(Math.min(u, 1e4) * .9 + .4); wipe('wire', 'clay', W * (.2 + .6 * k), h, y) }
-      else if (mode === 1) wipe('clay', 'final', calm.matches ? W : W * ease(clamp(u / 1.5)), h, y);
-      else if (mode === 2) {
-        const cx = W / 2, cy = H * .78, rx = Math.min(W * .4, H * .46), ry = rx * .24, a = spin / 60 * Math.PI * 2;
-        c.lineWidth = 2; c.strokeStyle = '#6fa8ff'; c.setLineDash([3, 9]); c.lineCap = 'round'; c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, 7); c.stroke(); c.setLineDash([]);
-        put('final', spin - 5, W / 2, y, h, .14); put('final', spin, W / 2, y, h);
-        for (let i = 0; i < 6; i++) { const b = i / 6 * Math.PI * 2; c.save(); c.translate(cx + Math.cos(b) * rx, cy + Math.sin(b) * ry); c.rotate(Math.PI / 4); c.fillStyle = '#ff8a50'; c.fillRect(-5, -5, 10, 10); c.restore() }
-        c.fillStyle = '#fff'; c.shadowColor = '#6fa8ff'; c.shadowBlur = 18; c.beginPath(); c.arc(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, 7, 0, 7); c.fill(); c.shadowBlur = 0;
-      } else if (mode === 3) {
-        const bh = H * .17, by = H - bh - H * .06, bx = W * .06, bw = W * .88, n = 9, cw = bw / n, p = (spin / 60 % 1 + 1) % 1;
-        put('final', spin, W / 2, H * .385, H * .8);
-        round(bx - 8, by - 8, bw + 16, bh + 16, 18); c.fillStyle = '#0a1330'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#5f93ff'; c.stroke();
-        for (let i = 0; i < n; i++) { c.save(); round(bx + i * cw + 2, by, cw - 4, bh, 8); c.fillStyle = i % 3 === 1 ? '#10286e' : '#0c1a44'; c.fill(); c.clip(); put(i % 3 === 2 ? 'clay' : 'final', i / n * 60, bx + (i + .5) * cw, by + bh / 2, bh * 1.25); c.restore() }
-        const px = bx + p * bw; c.fillStyle = '#ff8a50'; round(px - 1.5, by - 16, 3, bh + 32, 2); c.fill(); c.beginPath(); c.arc(px, by - 16, 7, 0, 7); c.fill();
-      } else {
-        // a typed idea becomes the place around the bottle
-        const T = 3.4, n = calm.matches ? 0 : Math.floor(u / T), k = calm.matches ? 1 : u % T / T, S2 = SCENES[n % SCENES.length], S1 = SCENES[(n + SCENES.length - 1) % SCENES.length], r = ease(clamp((k - .3) / .3)) * Math.hypot(W, H) * .62;
-        if (n) scene(S1, u); c.save(); c.beginPath(); c.arc(W / 2, H * .44, r, 0, 7); c.clip(); scene(S2, u); c.restore();
-        if (r > 1 && k < .6) { c.strokeStyle = '#d9ebffb0'; c.lineWidth = 2; c.beginPath(); c.arc(W / 2, H * .44, r, 0, 7); c.stroke() }
-        put('final', spin, W / 2, H * .42, H * .82);
-        const bh = Math.max(44, H * .1), bw = Math.min(W * .8, 400), bx = (W - bw) / 2, by = H - bh - H * .06;
-        round(bx, by, bw, bh, bh / 2); c.fillStyle = '#060c20e6'; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#8fb8ff'; c.stroke();
-        const word = S2.text.slice(0, Math.ceil(S2.text.length * clamp(k / .26))); c.fillStyle = '#fff'; c.font = `500 ${Math.round(bh * .34)}px Alexandria, sans-serif`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(word, bx + bh * .5, by + bh / 2 + 1);
-        if (k < .3) { c.fillStyle = '#ff8a50'; c.fillRect(bx + bh * .5 + c.measureText(word).width + 4, by + bh * .3, 2, bh * .4) }
-        c.fillStyle = '#2f6bff'; c.beginPath(); c.arc(bx + bw - bh / 2, by + bh / 2, bh * .32, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(bx + bw - bh / 2, by + bh * .62); c.lineTo(bx + bw - bh / 2, by + bh * .38); c.moveTo(bx + bw - bh * .6, by + bh * .48); c.lineTo(bx + bw - bh / 2, by + bh * .38); c.lineTo(bx + bw - bh * .4, by + bh * .48); c.stroke();
-      }
+    const box = $('#show'), items = $$('.svc'), size = small ? '-s' : '';
+    box.innerHTML = items.map((_, i) => `<video muted playsinline preload="none" data-n="${i}" aria-hidden="true"></video>`).join('');
+    const films = $$('video', box); let now = 0, seen = false, touched = false;
+    const get = (i, all) => { const v = films[i]; if (!v.poster) v.poster = `assets/services/${i}${size}.webp`; if (all && !v.src) { v.src = `assets/services/${i}${size}.mp4`; v.preload = 'auto' } return v };
+    const still = () => calm.matches || saver;
+    const play = () => { if (seen && !still() && !$('#viewer').open) get(now, true).play().catch(() => { }) };
+    function pick(i) {
+      now = i; get(i, !still());
+      films.forEach((v, k) => { v.classList.toggle('on', k === i); if (k !== i) v.pause() });
+      items.forEach((e, k) => { e.classList.toggle('on', k === i); $('button', e).setAttribute('aria-expanded', k === i) });
+      if (films[i].currentTime) films[i].currentTime = 0; play();
     }
-    const SPEED = [7, 7, 20, 14, 9];
-    function loop(now) {
-      raf = 0; if (!seen) return; const dt = Math.min(.05, (now - last) / 1000); last = now;
-      if (!grab) { vel += (SPEED[mode] - vel) * Math.min(1, dt * 2.2); spin += vel * dt }
-      if (!touched && !speed && whole && (auto += dt) > (mode === 4 ? 10.2 : 5.5)) { auto = 0; pick((mode + 1) % items.length) }
-      draw(now); raf = requestAnimationFrame(loop);
-    }
-    const go = () => { if (calm.matches) return draw(performance.now()); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop) } };
-    function pick(i) { mode = i; since = performance.now(); items.forEach((e, k) => { e.classList.toggle('on', k === i); $('button', e).setAttribute('aria-expanded', k === i) }); go() }
+    // each clip plays once and the next service opens, until the visitor chooses one: then it repeats
+    films.forEach((v, i) => { v.onended = () => { if (i !== now) return; if (touched) { v.currentTime = 0; play() } else pick((i + 1) % films.length) }; v.onplaying = () => { if (!still()) get((i + 1) % films.length, true) } });
     items.forEach((e, i) => $('button', e).onclick = () => { touched = true; pick(i) });
-    cv.onpointerdown = e => { touched = true; grab = { x: e.clientX, s: spin, l: e.clientX, t: e.timeStamp }; cv.setPointerCapture(e.pointerId) };
-    cv.onpointermove = e => { if (!grab) return; const dt = Math.max(1, e.timeStamp - grab.t) / 1000; vel = Math.max(-140, Math.min(140, (e.clientX - grab.l) * .16 / dt)); grab.l = e.clientX; grab.t = e.timeStamp; spin = grab.s + (e.clientX - grab.x) * .16; if (calm.matches) draw(performance.now()) };
-    cv.onpointerup = cv.onpointercancel = () => { grab = null };
-    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); near.disconnect() } }, { rootMargin: '900px' }); near.observe(cv);
-    const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; whole = e.intersectionRatio > .6; if (seen) go() }, { threshold: [.05, .6] }); view.observe(cv);
-    const sized = new ResizeObserver(() => { fit(); draw(performance.now()); const box = $('#svc'); box.style.setProperty('--ph', 'auto'); box.style.setProperty('--ph', Math.max(...$$('.svc p', box).map(p => { const r = document.createRange(); r.selectNodeContents(p); return Math.ceil(r.getBoundingClientRect().height) })) + 26 + 'px') }); sized.observe(cv);
+    const near = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { films.forEach((_, i) => get(i)); get(now, !still()); near.disconnect() } }, { rootMargin: '700px' }); near.observe(box);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) play(); else films[now].pause() }, { threshold: .25 }).observe(box);
+    $('#viewer').addEventListener('close', play);
+    films[0].classList.add('on');
+    // keep the list the same height for every service, so the page never jumps
+    const list = $('#svc'); new ResizeObserver(() => { list.style.setProperty('--ph', 'auto'); list.style.setProperty('--ph', Math.max(...$$('.svc p', list).map(p => { const r = document.createRange(); r.selectNodeContents(p); return Math.ceil(r.getBoundingClientRect().height) })) + 26 + 'px') }).observe(box);
   }
 
   /* ---------- contact: message or call ---------- */

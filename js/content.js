@@ -30,12 +30,20 @@ window.SITE = {
     { title: "Diamond ring",        type: "3D animation",        file: "ring" },
     { title: "Gold bracelet",       type: "3D animation",        file: "bracelet" },
     { title: "Calligraphy pendant", type: "3D animation",        file: "pendant" },
-    { title: "Gold cuff",           type: "3D animation",        file: "cuff", full: "cuff-full" },
+    { title: "Gold ring",           type: "3D animation",        file: "cuff", full: "cuff-full" },
     { title: "Mascara stroke",      type: "3D simulation",       file: "mascara" },
-    { title: "Heart pendant",       type: "3D animation",        file: "heart" },
+    { title: "Heart pendant",       type: "3D animation",        file: "heart", full: "heart-full" },
     { title: "Gemstones, close up", type: "3D rendering",        file: "stones" },
-    { title: "Roll-on bottle",      type: "3D product animation", file: "rollon" },
+    { title: "Roll-on bottle",      type: "3D product animation", file: "rollon", full: "rollon-full" },
     { title: "Stone setting",       type: "3D rendering",        file: "setting" }
+  ],
+
+  /* ---------- From this to this ----------
+     photos: two pictures in assets/photos.  render: a file name from assets/work. */
+  fromTo: [
+    { title: "Calligraphy pendant", photos: ["pendant1", "pendant2"], render: "pendant" },
+    { title: "Gold ring",           photos: ["ring1", "ring2"],       render: "cuff" },
+    { title: "Mascara",             photos: ["mascara1", "mascara2"], render: "mascara" }
   ],
 
   /* ---------- Your video editing ----------
