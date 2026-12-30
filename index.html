@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BRF 3D | 3D product ads and animation</title>
+<meta name="description" content="3D product visuals, rendering, animation and video editing for perfume, jewelry and cosmetics brands. See the work, send a message or book a call.">
+<meta name="theme-color" content="#03040a">
+<meta property="og:title" content="BRF 3D | 3D product ads, animation and video editing">
+<meta property="og:description" content="Bring your product. I'll bring it to life in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://raoufbendjema.github.io/brf3d/">
+<meta property="og:image" content="https://raoufbendjema.github.io/brf3d/assets/share.jpg">
+<link rel="canonical" href="https://raoufbendjema.github.io/brf3d/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="light" aria-hidden="true"></div>
+<canvas id="glass" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="BRF 3D, back to top"><img src="assets/logo.svg" alt="" width="104" height="56"></a>
+  <nav id="menu" aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#about">About me</a>
+    <a href="#assets">3D assets</a>
+    <a href="#learn">Courses</a>
+    <a href="#contact" class="only-menu">Send a message</a>
+  </nav>
+  <a class="btn small" href="#contact" data-tab="call">Book a call</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+<section id="top" class="hero wrap">
+  <div>
+    <h1><span>Bring your</span> <span>product.</span> <span>I’ll bring it</span> <span>to life in 3D.</span></h1>
+    <p class="lead">I’m a 3D artist. I make product visuals, animations and video ads for perfume, jewelry and cosmetics brands.</p>
+    <div class="row">
+      <a class="btn" href="#contact" data-tab="message">Start a project</a>
+      <a class="btn ghost" href="#work">See my work</a>
+    </div>
+  </div>
+  <img class="still" src="assets/glass/cube.webp" alt="">
+</section>
+
+<section id="work" class="wrap">
+  <div class="head">
+    <h2>My 3D work</h2>
+    <p>All modeled, lit and animated in 3D. Press one to see it bigger.</p>
+  </div>
+  <div class="work" id="workgrid">
+    <button class="shot reel" data-reel aria-label="Play my ad with sound, 27 seconds">
+      <img src="assets/work/reel.webp" alt="Frame from my ad: the BRF 3D logo and a waving blue character" loading="lazy" width="720" height="1280">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11.3-6.8a1 1 0 0 0 0-1.72L9.5 4.34A1 1 0 0 0 8 5.2Z"/></svg></span>
+      <span class="cap"><b>My ad, with sound</b><small>27 seconds, in Algerian Arabic</small></span>
+    </button>
+  </div>
+</section>
+
+<section id="edits" class="wrap">
+  <div class="head">
+    <h2>My video editing</h2>
+    <p>Talking videos, product ads and stories. Press one to watch it with sound.</p>
+  </div>
+  <div class="edits" id="editgrid"></div>
+</section>
+
+<section id="services" class="wrap">
+  <div class="head">
+    <h2>What I can do for your product</h2>
+    <p>One perfume bottle, five services. Pick one and watch it change.</p>
+  </div>
+  <div class="services">
+    <div class="stage">
+      <canvas id="bottle" role="img" aria-label="A 3D perfume bottle that changes with the chosen service. Drag to turn it."></canvas>
+      <p class="hint">Drag to turn it</p>
+    </div>
+    <div class="tabs" id="svc">
+      <div class="svc on">
+        <button aria-expanded="true" aria-controls="s0"><span>Product visualization</span><i aria-hidden="true"></i></button>
+        <div id="s0"><p>I build your product in 3D from photos and sizes. You see its shape from every side, even before it is made.</p></div>
+      </div>
+      <div class="svc">
+        <button aria-expanded="false" aria-controls="s1"><span>3D rendering</span><i aria-hidden="true"></i></button>
+        <div id="s1"><p>Real-looking glass, metal and light. Still images for your shop, your posts and your packaging, with no photo studio.</p></div>
+      </div>
+      <div class="svc">
+        <button aria-expanded="false" aria-controls="s2"><span>3D animation</span><i aria-hidden="true"></i></button>
+        <div id="s2"><p>Your product moves, opens, turns and shines. Made for ads on Instagram, TikTok and YouTube.</p></div>
+      </div>
+      <div class="svc">
+        <button aria-expanded="false" aria-controls="s3"><span>Video editing</span><i aria-hidden="true"></i></button>
+        <div id="s3"><p>Send me your footage. I cut it, set the rhythm and the colors, and add moving text, graphics and sound effects.</p></div>
+      </div>
+      <div class="svc">
+        <button aria-expanded="false" aria-controls="s4"><span>AI video editing</span><i aria-hidden="true"></i></button>
+        <div id="s4"><p>I use AI tools to add scenes and effects that are hard to film, then edit everything into one clean video.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="wrap">
+  <div class="head mid">
+    <h2>How we work together</h2>
+  </div>
+  <ol class="steps">
+    <li><b class="tile" aria-hidden="true">01</b><h3>Send photos</h3><p>Your product from a few sides, your logo and your idea. No need to ship anything.</p></li>
+    <li><b class="tile" aria-hidden="true">02</b><h3>Approve the look</h3><p>I show you a preview image first. You say yes or ask for changes.</p></li>
+    <li><b class="tile" aria-hidden="true">03</b><h3>Get your video</h3><p>I animate, edit and send you a Full HD file, ready to post.</p></li>
+  </ol>
+</section>
+
+<section id="about" class="wrap about">
+  <div class="figure"><video data-loop data-poster="assets/hold.webp" data-src="assets/hold.mp4" width="520" height="750" muted loop playsinline preload="none" aria-label="My blue character holding up a glass perfume bottle"></video></div>
+  <div>
+    <h2>About me</h2>
+    <p class="big">I’m a 3D artist from Algeria, and I like the products that are hard to film.</p>
+    <p>Polished gold that reflects the whole room. Glass that bends the light. Tiny stones and calligraphy. In 3D I can light them exactly the way they deserve.</p>
+    <p>I work in Blender, and I add AI tools to my video editing. You talk to me directly, from the first photo to the final file.</p>
+    <a class="btn ghost" href="#contact" data-tab="call">Let’s talk about your product</a>
+  </div>
+</section>
+
+<section id="assets" class="wrap">
+  <div class="head">
+    <h2>3D assets and scenes</h2>
+    <p>Models and scenes I build for my own work. Ask me if you want to use one.</p>
+  </div>
+  <div class="assets" id="assetgrid"></div>
+</section>
+
+<section id="learn" class="wrap">
+  <div class="soon">
+    <p class="giant" aria-hidden="true">SOON</p>
+    <div class="soonhead">
+      <h2>Learn with me</h2>
+      <p>I’m preparing two courses and a place to share our work. Tell me which one you want and I’ll write to you when it opens.</p>
+    </div>
+    <div class="soongrid">
+      <article><span class="tag">Upcoming</span><h3>3D course</h3><p>Make product visuals and animations in 3D, step by step.</p><button class="link" data-topic="Courses and community" data-note="Tell me when the 3D course opens.">Tell me when it opens</button></article>
+      <article><span class="tag">Upcoming</span><h3>Video editing with AI</h3><p>Edit videos faster, using AI tools the smart way.</p><button class="link" data-topic="Courses and community" data-note="Tell me when the AI video editing course opens.">Tell me when it opens</button></article>
+      <article><span class="tag">Upcoming</span><h3>Community</h3><p>Show your work, get feedback and learn with other artists.</p><button class="link" data-topic="Courses and community" data-note="Tell me when the community opens.">Tell me when it opens</button></article>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="wrap">
+  <div class="head">
+    <h2>What clients say</h2>
+  </div>
+  <div class="reviews" id="reviewgrid"></div>
+</section>
+
+<section id="contact" class="wrap contact">
+  <div class="talk">
+    <h2>Tell me about your product</h2>
+    <p>Send a message, or choose a day and time for a short call.</p>
+    <div class="figure"><video data-loop data-poster="assets/wave.webp" data-src="assets/wave.mp4" width="520" height="764" muted loop playsinline preload="none" aria-label="My blue character waving"></video></div>
+  </div>
+  <div class="panel">
+    <div class="switch" role="tablist" aria-label="How do you want to talk?">
+      <button role="tab" id="t-message" aria-controls="w-message" aria-selected="true">Send a message</button>
+      <button role="tab" id="t-call" aria-controls="w-call" aria-selected="false" tabindex="-1">Book a call</button>
+    </div>
+
+    <div id="w-message" role="tabpanel" aria-labelledby="t-message"><form id="p-message" novalidate>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="chips" id="topics"></div>
+      </fieldset>
+      <label for="m-name">Your name</label>
+      <input id="m-name" name="name" autocomplete="name" required>
+      <label for="m-reach">Your email or Instagram</label>
+      <input id="m-reach" name="reach" autocomplete="email" required>
+      <label for="m-text">Your product and your idea</label>
+      <textarea id="m-text" name="text" rows="4" required></textarea>
+      <p class="err" role="alert"></p>
+      <button class="btn wide">Prepare my message</button>
+    </form></div>
+
+    <div id="w-call" role="tabpanel" aria-labelledby="t-call"><form id="p-call" novalidate hidden>
+      <div class="calhead">
+        <button type="button" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <strong id="month" aria-live="polite"></strong>
+        <button type="button" id="next" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div id="slotbox"><p class="note" id="slotnote">Choose a day to see the times.</p><div class="chips" id="slots"></div></div>
+      <label for="c-name">Your name</label>
+      <input id="c-name" name="name" autocomplete="name" required>
+      <label for="c-reach">Your email or Instagram</label>
+      <input id="c-reach" name="reach" autocomplete="email" required>
+      <p class="err" role="alert"></p>
+      <button class="btn wide">Prepare my call request</button>
+    </form></div>
+
+    <div id="ready" hidden tabindex="-1">
+      <h3>Your message is ready</h3>
+      <pre id="out"></pre>
+      <p class="note" id="sendnote"></p>
+      <div id="ways"></div>
+      <button type="button" class="link" id="back">Change something</button>
+    </div>
+  </div>
+</section>
+
+<section id="links" class="wrap">
+  <div class="head"><h2>Follow my work</h2></div>
+  <div class="social" id="socialgrid"></div>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <img src="assets/logo.svg" alt="BRF 3D" width="104" height="56" loading="lazy">
+  <p>Product visualization, rendering, animation and video editing.</p>
+  <p>© <span id="year">2026</span> BRF 3D</p>
+  <p class="credits">Two sounds in my videos: <a href="https://freesound.org/people/flag2/sounds/63318" target="_blank" rel="noopener">Page Turn</a> by flag2 and <a href="https://freesound.org/people/Riley_Garinger/sounds/730112" target="_blank" rel="noopener">DSGNRiser</a> by Riley_Garinger, Freesound, CC BY.</p>
+</footer>
+
+<dialog id="viewer" aria-label="Video"><button id="close" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><video playsinline></video><p></p></dialog>
+<noscript><p class="wrap">Please turn on JavaScript to see the videos and use the contact form. You can also write to @brf3d on Instagram.</p></noscript>
+
+<script src="js/content.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/main.js"></script>
+<script src="js/glass.js"></script>
+</body>
+</html>
