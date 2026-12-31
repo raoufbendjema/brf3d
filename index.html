@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BRF 3D | 3D product ads and animation</title>
-<meta name="description" content="3D product visuals, rendering, animation and video editing for perfume, jewelry and cosmetics brands. See the work, send a message or book a call.">
+<meta name="description" content="3D product visuals, rendering, animation and video editing for perfume, jewelry and cosmetics brands. See the work and message me on WhatsApp or Instagram.">
 <meta name="theme-color" content="#03040a">
 <meta property="og:title" content="BRF 3D | 3D product ads, animation and video editing">
 <meta property="og:description" content="Bring your product. I'll bring it to life in 3D.">
@@ -32,7 +32,7 @@
     <a href="#learn">Courses</a>
     <a href="#contact" class="only-menu">Send a message</a>
   </nav>
-  <a class="btn small" href="#contact" data-tab="call">Book a call</a>
+  <a class="btn small" href="#contact">Start a project</a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
 </header>
 
@@ -43,7 +43,7 @@
     <h1><span>Bring your</span> <span>product.</span> <span>I’ll bring it</span> <span>to life in 3D.</span></h1>
     <p class="lead">I’m a 3D artist. I make product visuals, animations and video ads for perfume, jewelry and cosmetics brands.</p>
     <div class="row">
-      <a class="btn" href="#contact" data-tab="message">Start a project</a>
+      <a class="btn" href="#contact">Start a project</a>
       <a class="btn ghost" href="#work">See my work</a>
     </div>
   </div>
@@ -132,7 +132,7 @@
     <p class="big">I’m a 3D artist from Algeria with 3 years of freelance experience, and I like the products that are hard to film.</p>
     <p>I have made 3D images and ads for a Japanese jewelry brand, one of the biggest jewelry shops in Algeria, pharmaceutical makers and cosmetics brands.</p>
     <p>I also have a Master’s degree in telecommunications engineering. It taught me to solve problems step by step and to respect every detail. You talk to me directly, from the first photo to the final file.</p>
-    <a class="btn ghost" href="#contact" data-tab="call">Let’s talk about your product</a>
+    <a class="btn ghost" href="#contact">Let’s talk about your product</a>
   </div>
   <div class="skills">
     <dl>
@@ -181,63 +181,46 @@
 
 <section id="contact" class="wrap contact">
   <div class="talk">
-    <h2>Tell me about your product</h2>
-    <p>Send a message, or choose a day and time for a short call.</p>
+    <h2>Let’s start your project</h2>
+    <p>Send me a photo of your product and tell me your idea.</p>
     <div class="figure"><video data-loop data-poster="assets/wave.webp" data-src="assets/wave.mp4" width="520" height="764" muted loop playsinline preload="none" aria-label="My blue character waving"></video></div>
   </div>
   <div class="panel">
-    <div class="switch" role="tablist" aria-label="How do you want to talk?">
-      <button role="tab" id="t-message" aria-controls="w-message" aria-selected="true">Send a message</button>
-      <button role="tab" id="t-call" aria-controls="w-call" aria-selected="false" tabindex="-1">Book a call</button>
-    </div>
+    <div id="fast"></div>
 
-    <div id="w-message" role="tabpanel" aria-labelledby="t-message"><form id="p-message" novalidate>
-      <fieldset>
-        <legend>What do you need?</legend>
-        <div class="chips" id="topics"></div>
-      </fieldset>
-      <label for="m-name">Your name</label>
-      <input id="m-name" name="name" autocomplete="name" required>
-      <label for="m-reach">Your email or Instagram</label>
-      <input id="m-reach" name="reach" autocomplete="email" required>
-      <label for="m-text">Your product and your idea</label>
-      <textarea id="m-text" name="text" rows="4" required></textarea>
-      <p class="err" role="alert"></p>
-      <button class="btn wide">Prepare my message</button>
-    </form></div>
-
-    <div id="w-call" role="tabpanel" aria-labelledby="t-call"><form id="p-call" novalidate hidden>
-      <div class="calhead">
-        <button type="button" id="prev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-        <strong id="month" aria-live="polite"></strong>
-        <button type="button" id="next" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <details id="mail">
+      <summary>Or send me an email</summary>
+      <form id="p-message" novalidate>
+        <fieldset>
+          <legend>What do you need?</legend>
+          <div class="chips" id="topics"></div>
+        </fieldset>
+        <label for="m-name">Your name</label>
+        <input id="m-name" name="name" autocomplete="name" required>
+        <label for="m-text">Your product and your idea</label>
+        <textarea id="m-text" name="text" rows="4" required></textarea>
+        <p class="err" role="alert"></p>
+        <button class="btn wide">Prepare my email</button>
+      </form>
+      <div id="ready" hidden tabindex="-1">
+        <h3>Your message is ready</h3>
+        <pre id="out"></pre>
+        <p class="note" id="sendnote" role="status"></p>
+        <div id="ways"></div>
+        <button type="button" class="link" id="back">Change something</button>
       </div>
-      <div class="cal" id="cal"></div>
-      <div id="slotbox"><p class="note" id="slotnote">Choose a day to see the times.</p><div class="chips" id="slots"></div></div>
-      <label for="c-name">Your name</label>
-      <input id="c-name" name="name" autocomplete="name" required>
-      <label for="c-reach">Your email or Instagram</label>
-      <input id="c-reach" name="reach" autocomplete="email" required>
-      <p class="err" role="alert"></p>
-      <button class="btn wide">Prepare my call request</button>
-    </form></div>
-
-    <div id="ready" hidden tabindex="-1">
-      <h3>Your message is ready</h3>
-      <pre id="out"></pre>
-      <p class="note" id="sendnote"></p>
-      <div id="ways"></div>
-      <button type="button" class="link" id="back">Change something</button>
-    </div>
+    </details>
   </div>
 </section>
 
-<section id="links" class="wrap">
-  <div class="head"><h2>Follow my work</h2></div>
-  <div class="social" id="socialgrid"></div>
+<section id="links" class="wrap more">
+  <div><h2>Hire me on a platform</h2><div class="social" id="hiregrid"></div></div>
+  <div><h2>See more of my work</h2><div class="social" id="socialgrid"></div></div>
 </section>
 
 </main>
+
+<a id="float" hidden target="_blank" rel="noopener" aria-label="Message me on WhatsApp"></a>
 
 <footer class="wrap foot">
   <img src="assets/logo.svg" alt="BRF 3D" width="104" height="56" loading="lazy">
@@ -247,7 +230,7 @@
 </footer>
 
 <dialog id="viewer" aria-label="Video"><button id="close" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><video playsinline></video><p></p></dialog>
-<noscript><p class="wrap">Please turn on JavaScript to see the videos and use the contact form. You can also write to @brf3d on Instagram.</p></noscript>
+<noscript><p class="wrap">Please turn on JavaScript to see the videos and use the contact form. You can also write to me on <a href="https://wa.me/213655368636">WhatsApp</a> or to @brf3d on Instagram.</p></noscript>
 
 <script src="js/content.js"></script>
 <script src="js/icons.js"></script>

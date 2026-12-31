@@ -5,22 +5,14 @@
 window.SITE = {
 
   /* ---------- How clients reach you ----------
-     Empty ones stay hidden. Add your email and WhatsApp to show those buttons.
-     WhatsApp: country code, numbers only, for example "213XXXXXXXXX" */
+     Empty ones stay hidden.
+     whatsapp: country code, numbers only, for example "213XXXXXXXXX"
+     hello: the text already written when a client opens WhatsApp */
   contact: {
     instagram: "brf3d",
     email: "raoufbendjemaa@gmail.com",
-    whatsapp: ""
-  },
-
-  /* ---------- Call booking ----------
-     Hours are Algeria time. Visitors see them in their own time.
-     days: 0 = Sunday, 1 = Monday ... 6 = Saturday */
-  calls: {
-    days: [0, 1, 2, 3, 4],
-    hours: [10, 11, 14, 15, 16, 17],
-    minutes: 20,
-    daysAhead: 60
+    whatsapp: "213655368636",
+    hello: "Hi Raouf! I have a product and I’d like to see it in 3D."
   },
 
   /* ---------- Your 3D work ----------
@@ -67,14 +59,18 @@ window.SITE = {
   ],
 
   /* ---------- Client reviews ----------
-     These are SAMPLES. Replace them with real ones and delete  sample: true  */
+     Real words from your clients. Client names stay private.
+     { was: "original words", lang: "fr", en: "English" }  switches between the two.
+     A quote already in English is just "the words".
+     lang: ar = Arabic, fr = French, ja = Japanese */
   reviews: [
-    { text: "A client's words about the finished video will go here.",          name: "Client name", role: "Perfume brand",   sample: true },
-    { text: "A client's words about working together will go here.",            name: "Client name", role: "Jewelry brand",   sample: true },
-    { text: "A client's words about the result for their brand will go here.",  name: "Client name", role: "Cosmetics brand", sample: true }
+    { text: [{ was: "Sincèrement, c’est un très beau travail, bravo à vous.", lang: "fr", en: "Honestly, this is very beautiful work. Well done!" }], name: "Jewelry shop, Algeria", role: "Gold pendant animation", note: "Written in French" },
+    { text: [{ was: "معندي منقول ف 3D!", lang: "ar", en: "The 3D? Nothing to add, it’s perfect!" }], name: "Laboratory, Algeria", role: "3D work", note: "Written in Algerian Arabic" },
+    { text: [{ was: "完璧です！！", lang: "ja", en: "It’s perfect!!" }, { was: "今年もまた一緒にお仕事できるのを楽しみにしています。", lang: "ja", en: "I’m looking forward to working with you again this year." }], name: "Jewelry brand, Japan", role: "3D images and animations", note: "Written in Japanese and English, on Upwork" }
   ],
 
-  /* ---------- Social media ---------- */
+  /* ---------- Your other pages ----------
+     hire: true  puts a page under "Hire me on a platform" */
   social: [
     { icon: "instagram", name: "Instagram", handle: "@brf3d",         url: "https://www.instagram.com/brf3d/" },
     { icon: "tiktok",    name: "TikTok",    handle: "@brf.3d",        url: "https://www.tiktok.com/@brf.3d" },
@@ -82,8 +78,8 @@ window.SITE = {
     { icon: "linkedin",  name: "LinkedIn",  handle: "My profile",     url: "https://www.linkedin.com/in/ahmed-abd-el-raouf-bendjema-9348a4206" },
     { icon: "facebook",  name: "Facebook",  handle: "BRF3D",          url: "https://www.facebook.com/BRFX3D" },
     { icon: "pinterest", name: "Pinterest", handle: "BRF_3D",         url: "https://www.pinterest.com/BRF_3D/" },
-    { icon: "fiverr",    name: "Fiverr",    handle: "bendjemaarf",    url: "https://www.fiverr.com/bendjemaarf" },
-    { icon: "upwork",    name: "Upwork",    handle: "Hire me",        url: "https://www.upwork.com/freelancers/~013c5d8c99733970c7" },
+    { icon: "fiverr",    name: "Fiverr",    handle: "bendjemaarf",    url: "https://www.fiverr.com/bendjemaarf", hire: true },
+    { icon: "upwork",    name: "Upwork",    handle: "Hire me",        url: "https://www.upwork.com/freelancers/~013c5d8c99733970c7", hire: true },
     { icon: "behance",   name: "Behance",   handle: "bendjemaarf",    url: "https://www.behance.net/bendjemaarf" }
   ]
 };
