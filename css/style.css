@@ -190,6 +190,7 @@ h1 span{display:inline-block;background:linear-gradient(105deg,#fff 30%,#dfeeff 
 .talk p{color:var(--soft);margin:18px 0 0;max-width:36ch;font-size:18px}
 .talk .figure{max-width:400px;margin:28px 0 0}
 .panel{border-radius:clamp(26px,3vw,36px);padding:clamp(18px,2.6vw,34px);background:#070b18f2;box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 #ffffff66,0 40px 120px -40px #1f5bff8c}
+.panel{transition:margin-top .5s cubic-bezier(.2,.8,.2,1)}
 #fast{display:grid;gap:12px}
 #fast .btn{min-height:84px;padding:14px 26px;border-radius:24px;justify-content:flex-start;gap:18px;text-align:start}
 #fast svg{width:34px;height:34px;fill:#fff;flex:none}

@@ -113,14 +113,14 @@
   // "Ask about it" and "Tell me when it opens" open the email form with the subject already filled in
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-topic]'); if (!b) return;
-    write(); mail.open = true; $$('#topics input').find(i => i.value === b.dataset.topic).checked = true; $('#m-text').value = b.dataset.note; mail.scrollIntoView(); $('#m-name').focus({ preventScroll: true });
+    write(); mail.open = true; const box = $('.panel'); box.style.transition = 'none'; box.style.marginTop = ''; requestAnimationFrame(() => box.style.transition = ''); $$('#topics input').find(i => i.value === b.dataset.topic).checked = true; $('#m-text').value = b.dataset.note; mail.scrollIntoView(); $('#m-name').focus({ preventScroll: true });
   });
 
-  // on wide screens the box sits level with the middle of the left side; the email form then opens downwards, so nothing jumps
+  // on wide screens the box sits level with the middle of the left side, and slides back to the top when the email form is open
   {
     const talk = $('.talk'), panel = $('.panel'), wide = matchMedia('(min-width:861px)');
-    const centre = () => { if (!wide.matches) panel.style.marginTop = ''; else if (!mail.open) panel.style.marginTop = Math.max(0, (talk.offsetHeight - panel.offsetHeight) / 2) + 'px' };
-    const sizes = new ResizeObserver(centre); sizes.observe(talk); sizes.observe(panel); wide.addEventListener('change', centre);
+    const centre = () => { if (!wide.matches) panel.style.marginTop = ''; else panel.style.marginTop = mail.open ? '0px' : Math.max(0, (talk.offsetHeight - panel.offsetHeight) / 2) + 'px' };
+    const sizes = new ResizeObserver(centre); sizes.observe(talk); sizes.observe(panel); wide.addEventListener('change', centre); mail.addEventListener('toggle', centre);
   }
 
   /* small WhatsApp button on phones: appears after the first screen, leaves when the contact section is there */
