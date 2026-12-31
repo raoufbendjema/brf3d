@@ -116,6 +116,13 @@
     write(); mail.open = true; $$('#topics input').find(i => i.value === b.dataset.topic).checked = true; $('#m-text').value = b.dataset.note; mail.scrollIntoView(); $('#m-name').focus({ preventScroll: true });
   });
 
+  // on wide screens the box sits level with the middle of the left side; the email form then opens downwards, so nothing jumps
+  {
+    const talk = $('.talk'), panel = $('.panel'), wide = matchMedia('(min-width:861px)');
+    const centre = () => { if (!wide.matches) panel.style.marginTop = ''; else if (!mail.open) panel.style.marginTop = Math.max(0, (talk.offsetHeight - panel.offsetHeight) / 2) + 'px' };
+    const sizes = new ResizeObserver(centre); sizes.observe(talk); sizes.observe(panel); wide.addEventListener('change', centre);
+  }
+
   /* small WhatsApp button on phones: appears after the first screen, leaves when the contact section is there */
   if (K.whatsapp) {
     const fl = $('#float'); fl.href = chat(K.hello); fl.innerHTML = icon('whatsapp'); fl.hidden = false; let there = false;

@@ -199,7 +199,7 @@ h1 span{display:inline-block;background:linear-gradient(105deg,#fff 30%,#dfeeff 
 #mail summary::-webkit-details-marker{display:none}
 #mail summary::after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
 #mail[open] summary::after{transform:translateY(2px) rotate(225deg)}
-#mail summary:hover{color:#fff}
+#mail summary:hover{color:#fff}#mail summary{border-radius:99px}
 #mail form,#ready{padding-top:16px}
 #float{display:none}
 label,legend{display:block;font-size:15px;font-weight:500;margin:18px 0 8px}
